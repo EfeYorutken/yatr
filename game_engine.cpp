@@ -1,7 +1,11 @@
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <chrono>
 #include <climits>
+#include <ftxui/component/component_options.hpp>
+#include <ftxui/component/loop.hpp>
+#include <ftxui/screen/screen.hpp>
 #include <thread>
 #include <format>
 
@@ -15,6 +19,7 @@
 #include <ftxui/component/component.hpp>
 #include <ftxui/component/app.hpp>
 #include <ftxui/component/event.hpp>
+#include <utility>
 
 template<std::size_t dim_w, std::size_t dim_h, std::size_t col_count>
 class Engine{
@@ -58,7 +63,7 @@ class Engine{
 
 		void move_current_to_right(int board_right_limit){
 
-			if((this->current_piece_right_most * cell_size) < board_right_limit ){
+			if((this->current_piece_right_most) < board_right_limit ){
 				this->current.move_right1();
 				++this->current_piece_left_most;
 				++this->current_piece_right_most;
@@ -131,6 +136,71 @@ class Engine{
 		}
 
 		void start(){
+
+			std::atomic<bool> running = true;
+			ftxui::ScreenInteractive screen = ftxui::ScreenInteractive::FixedSize(dim_w, dim_h);
+			int c = 0;
+			int frame_rate = 500;
+
+			ftxui::Component gameplay =
+				this->get_component_for_piece(this->current, { dim_w / 3, dim_h });
+
+			ftxui::Component held_piece =
+				this->get_component_for_piece(this->held, { dim_w / 3, dim_h });
+
+			ftxui::Component test_component = ftxui::Renderer([this](){
+
+					return ftxui::text(std::format("left {} right {} bottom {}",
+								this->current_piece_left_most, this->current_piece_right_most, this->current_piece_lowest))
+					| ftxui::border
+
+					| ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 50)
+					| ftxui::size(ftxui::HEIGHT, ftxui::EQUAL, 10)
+					| ftxui::border;
+
+					});
+
+				ftxui::Components all_components = {
+					test_component,
+					gameplay,
+					held_piece
+				};
+
+				ftxui::Component root = ftxui::Container::Vertical(all_components)
+					| ftxui::CatchEvent([this](ftxui::Event e){
+
+							if( e == ftxui::Event::Custom ){
+							this->current.move_down1();
+							return true;
+							}
+							else{
+
+							if( e == ftxui::Event::ArrowUp ){ this->current.rotate_cw(); return true; }
+							else if( e == ftxui::Event::ArrowDown ){ this->current.rotate_ccw(); return true; }
+							else if( e == ftxui::Event::ArrowLeft ){ this->move_current_to_left(); return true; }
+							else if( e == ftxui::Event::ArrowRight ){ this->move_current_to_right((dim_w/3*2) / cell_size); return true; }
+
+							}
+
+							return false;
+
+							});
+			
+				std::thread ticker([&screen, &running, &frame_rate](){
+						while(running){
+
+						std::this_thread::sleep_for(std::chrono::milliseconds(frame_rate));
+
+						screen.PostEvent(ftxui::Event::Custom);
+
+						}
+						});
+
+				screen.Loop(root);
+
+				running = false;
+				if(ticker.joinable()){ticker.join();}
+
 		}
 
 };

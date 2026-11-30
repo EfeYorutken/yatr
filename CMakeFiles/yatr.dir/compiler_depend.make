@@ -9,6 +9,7 @@ CMakeFiles/yatr.dir/main.cpp.o: main.cpp \
   _deps/ftxui-src/include/ftxui/component/component_base.hpp \
   _deps/ftxui-src/include/ftxui/component/component_options.hpp \
   _deps/ftxui-src/include/ftxui/component/event.hpp \
+  _deps/ftxui-src/include/ftxui/component/loop.hpp \
   _deps/ftxui-src/include/ftxui/component/mouse.hpp \
   _deps/ftxui-src/include/ftxui/component/screen_interactive.hpp \
   _deps/ftxui-src/include/ftxui/component/task.hpp \
@@ -631,20 +632,6 @@ game_engine.cpp:
 
 _deps/ftxui-src/include/ftxui/dom/take_any_args.hpp:
 
-/usr/include/c++/16/pstl/pstl_config.h:
-
-/usr/include/c++/16/ostream:
-
-/usr/include/bits/types/struct_timeval.h:
-
-/usr/include/c++/16/bits/locale_classes.tcc:
-
-/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtendS.o:
-
-/usr/include/bits/stdio_lim.h:
-
-/usr/include/bits/types/__mbstate_t.h:
-
 /usr/include/bits/select.h:
 
 /usr/include/bits/types/cookie_io_functions_t.h:
@@ -663,41 +650,19 @@ _deps/ftxui-src/include/ftxui/dom/take_any_args.hpp:
 
 /usr/include/c++/16/bits/out_ptr.h:
 
-/usr/include/sys/single_threaded.h:
+/usr/include/wchar.h:
 
-/usr/include/c++/16/atomic:
-
-_deps/ftxui-src/include/ftxui/dom/canvas.hpp:
-
-/usr/include/c++/16/bits/ostream_insert.h:
-
-_deps/ftxui-src/include/ftxui/component/component.hpp:
+/usr/include/bits/posix1_lim.h:
 
 /usr/include/c++/16/string_view:
 
 /usr/include/bits/types/__fpos64_t.h:
-
-/usr/include/wchar.h:
-
-/usr/include/bits/posix1_lim.h:
 
 /usr/lib/libc.so:
 
 /usr/include/bits/pthreadtypes.h:
 
 _deps/ftxui-src/include/ftxui/screen/cell.hpp:
-
-/usr/include/bits/waitstatus.h:
-
-/usr/include/bits/wchar.h:
-
-/usr/include/bits/types/struct___jmp_buf_tag.h:
-
-/usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++config.h:
-
-/usr/include/bits/setjmp.h:
-
-/usr/include/asm-generic/int-ll64.h:
 
 _deps/ftxui-src/include/ftxui/screen/box.hpp:
 
@@ -733,19 +698,15 @@ _deps/ftxui-src/include/ftxui/component/animation.hpp:
 
 /usr/include/bits/floatn.h:
 
-/usr/include/asm/posix_types_64.h:
-
-/usr/include/bits/time.h:
-
-main.cpp:
-
-/usr/include/asm/posix_types.h:
-
 /usr/include/c++/16/bits/stl_deque.h:
 
 /usr/include/bits/waitflags.h:
 
 /usr/include/bits/types/struct_sched_param.h:
+
+/usr/include/c++/16/cwctype:
+
+/usr/include/c++/16/bits/cxxabi_forced.h:
 
 /usr/include/c++/16/bits/funcwrap.h:
 
@@ -785,19 +746,13 @@ _deps/ftxui-src/include/ftxui/component/component_base.hpp:
 
 /usr/include/c++/16/cstdio:
 
-_deps/ftxui-src/include/ftxui/dom/requirement.hpp:
+_deps/ftxui-src/include/ftxui/dom/deprecated.hpp:
 
 /usr/include/bits/types/mbstate_t.h:
 
-/usr/include/c++/16/bits/chrono_io.h:
-
-/usr/include/c++/16/bits/exception_ptr.h:
-
-_deps/ftxui-src/include/ftxui/component/event.hpp:
+_deps/ftxui-src/include/ftxui/component/loop.hpp:
 
 /usr/include/c++/16/bits/locale_facets_nonio.h:
-
-_deps/ftxui-src/include/ftxui/dom/deprecated.hpp:
 
 _deps/ftxui-src/include/ftxui/screen/terminal.hpp:
 
@@ -805,7 +760,55 @@ _deps/ftxui-src/include/ftxui/screen/terminal.hpp:
 
 /usr/include/c++/16/bits/move.h:
 
+/usr/include/c++/16/bits/ostream_insert.h:
+
+_deps/ftxui-src/include/ftxui/component/component.hpp:
+
+_deps/ftxui-src/include/ftxui/dom/canvas.hpp:
+
 _deps/ftxui-src/include/ftxui/component/component_options.hpp:
+
+/usr/include/bits/waitstatus.h:
+
+/usr/include/bits/wchar.h:
+
+/usr/include/bits/types/struct___jmp_buf_tag.h:
+
+/usr/include/c++/16/x86_64-pc-linux-gnu/bits/c++config.h:
+
+/usr/include/bits/setjmp.h:
+
+/usr/include/asm-generic/int-ll64.h:
+
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtendS.o:
+
+/usr/include/bits/stdio_lim.h:
+
+/usr/include/bits/types/__mbstate_t.h:
+
+main.cpp:
+
+/usr/include/bits/time.h:
+
+/usr/include/asm/posix_types.h:
+
+/usr/include/asm/posix_types_64.h:
+
+/usr/include/c++/16/bits/chrono_io.h:
+
+_deps/ftxui-src/include/ftxui/component/event.hpp:
+
+/usr/include/c++/16/bits/exception_ptr.h:
+
+_deps/ftxui-src/include/ftxui/dom/requirement.hpp:
+
+/usr/include/c++/16/pstl/pstl_config.h:
+
+/usr/include/c++/16/ostream:
+
+/usr/include/bits/types/struct_timeval.h:
+
+/usr/include/c++/16/bits/locale_classes.tcc:
 
 /usr/include/bits/pthread_stack_min-dynamic.h:
 
@@ -820,6 +823,10 @@ _deps/ftxui-src/include/ftxui/component/mouse.hpp:
 _deps/ftxui-src/include/ftxui/component/task.hpp:
 
 /usr/include/bits/libc-header-start.h:
+
+/usr/include/sys/single_threaded.h:
+
+/usr/include/c++/16/atomic:
 
 /usr/include/c++/16/bits/atomic_lockfree_defines.h:
 
@@ -922,10 +929,6 @@ _deps/ftxui-src/include/ftxui/dom/direction.hpp:
 /usr/include/gnu/stubs.h:
 
 /usr/include/c++/16/bits/std_abs.h:
-
-/usr/include/c++/16/bits/cxxabi_forced.h:
-
-/usr/include/c++/16/cwctype:
 
 /usr/include/c++/16/bits/chrono.h:
 

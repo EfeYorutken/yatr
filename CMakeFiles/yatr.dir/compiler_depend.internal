@@ -10,6 +10,7 @@ CMakeFiles/yatr.dir/main.cpp.o
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_base.hpp
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_options.hpp
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/event.hpp
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/loop.hpp
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/mouse.hpp
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/screen_interactive.hpp
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/task.hpp

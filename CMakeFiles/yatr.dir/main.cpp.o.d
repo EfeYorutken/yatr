@@ -74,15 +74,31 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /usr/include/c++/16/pstl/execution_defs.h /usr/include/c++/16/array \
  /usr/include/c++/16/bits/stdexcept_throw.h \
  /usr/include/c++/16/bits/stdexcept_throwfwd.h \
- /usr/include/c++/16/bits/range_access.h /usr/include/c++/16/chrono \
- /usr/include/c++/16/bits/chrono.h /usr/include/c++/16/ratio \
+ /usr/include/c++/16/bits/range_access.h /usr/include/c++/16/atomic \
+ /usr/include/c++/16/bits/atomic_base.h \
+ /usr/include/c++/16/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/16/bits/atomic_wait.h \
+ /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr.h \
+ /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr-default.h \
+ /usr/include/pthread.h /usr/include/sched.h /usr/include/bits/sched.h \
+ /usr/include/linux/sched/types.h /usr/include/linux/types.h \
+ /usr/include/asm/types.h /usr/include/asm-generic/types.h \
+ /usr/include/asm-generic/int-ll64.h /usr/include/asm/bitsperlong.h \
+ /usr/include/asm-generic/bitsperlong.h /usr/include/linux/posix_types.h \
+ /usr/include/linux/stddef.h /usr/include/asm/posix_types.h \
+ /usr/include/asm/posix_types_64.h /usr/include/asm-generic/posix_types.h \
+ /usr/include/bits/types/struct_sched_param.h /usr/include/bits/cpu-set.h \
+ /usr/include/time.h /usr/include/bits/time.h /usr/include/bits/timex.h \
+ /usr/include/bits/types/struct_tm.h \
+ /usr/include/bits/types/struct_itimerspec.h /usr/include/bits/setjmp.h \
+ /usr/include/bits/types/struct___jmp_buf_tag.h \
+ /usr/include/bits/pthread_stack_min-dynamic.h \
  /usr/include/c++/16/cstdint \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h \
  /usr/include/stdint.h /usr/include/bits/wchar.h \
  /usr/include/bits/stdint-uintn.h /usr/include/bits/stdint-least.h \
- /usr/include/c++/16/ctime /usr/include/time.h /usr/include/bits/time.h \
- /usr/include/bits/timex.h /usr/include/bits/types/struct_tm.h \
- /usr/include/bits/types/struct_itimerspec.h \
+ /usr/include/c++/16/chrono /usr/include/c++/16/bits/chrono.h \
+ /usr/include/c++/16/ratio /usr/include/c++/16/ctime \
  /usr/include/c++/16/bits/parse_numbers.h /usr/include/c++/16/sstream \
  /usr/include/c++/16/bits/requires_hosted.h /usr/include/c++/16/istream \
  /usr/include/c++/16/ios /usr/include/c++/16/iosfwd \
@@ -99,19 +115,6 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /usr/include/bits/locale.h /usr/include/c++/16/cctype \
  /usr/include/ctype.h /usr/include/c++/16/bits/ios_base.h \
  /usr/include/c++/16/ext/atomicity.h \
- /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr.h \
- /usr/include/c++/16/x86_64-pc-linux-gnu/bits/gthr-default.h \
- /usr/include/pthread.h /usr/include/sched.h /usr/include/bits/sched.h \
- /usr/include/linux/sched/types.h /usr/include/linux/types.h \
- /usr/include/asm/types.h /usr/include/asm-generic/types.h \
- /usr/include/asm-generic/int-ll64.h /usr/include/asm/bitsperlong.h \
- /usr/include/asm-generic/bitsperlong.h /usr/include/linux/posix_types.h \
- /usr/include/linux/stddef.h /usr/include/asm/posix_types.h \
- /usr/include/asm/posix_types_64.h /usr/include/asm-generic/posix_types.h \
- /usr/include/bits/types/struct_sched_param.h /usr/include/bits/cpu-set.h \
- /usr/include/bits/setjmp.h \
- /usr/include/bits/types/struct___jmp_buf_tag.h \
- /usr/include/bits/pthread_stack_min-dynamic.h \
  /usr/include/c++/16/x86_64-pc-linux-gnu/bits/atomic_word.h \
  /usr/include/sys/single_threaded.h \
  /usr/include/c++/16/bits/locale_classes.h \
@@ -186,19 +189,9 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /usr/include/limits.h /usr/include/bits/posix1_lim.h \
  /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
  /usr/include/bits/posix2_lim.h /usr/include/bits/xopen_lim.h \
- /usr/include/bits/uio_lim.h /usr/include/c++/16/thread \
- /usr/include/c++/16/stop_token /usr/include/c++/16/atomic \
- /usr/include/c++/16/bits/atomic_base.h \
- /usr/include/c++/16/bits/atomic_lockfree_defines.h \
- /usr/include/c++/16/bits/atomic_wait.h \
- /usr/include/c++/16/bits/std_thread.h /usr/include/c++/16/semaphore \
- /usr/include/c++/16/bits/semaphore_base.h \
- /usr/include/c++/16/bits/atomic_timed_wait.h \
- /usr/include/c++/16/bits/this_thread_sleep.h /usr/include/sys/time.h \
- /home/efe/home/projects/yatr/utils.cpp /usr/include/c++/16/utility \
- /usr/include/c++/16/bits/stl_relops.h /usr/include/c++/16/bits/intcmp.h \
- /home/efe/home/projects/yatr/tetris_piece.cpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/canvas.hpp \
+ /usr/include/bits/uio_lim.h \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_options.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/animation.hpp \
  /usr/include/c++/16/functional /usr/include/c++/16/bits/std_function.h \
  /usr/include/c++/16/unordered_map \
  /usr/include/c++/16/bits/unordered_map.h \
@@ -207,11 +200,8 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /usr/include/c++/16/bits/node_handle.h \
  /usr/include/c++/16/bits/binders.h /usr/include/c++/16/bits/funcwrap.h \
  /usr/include/c++/16/bits/mofunc_impl.h \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/color.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/util/export.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/surface.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/box.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/cell.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/direction.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/elements.hpp \
  /usr/include/c++/16/memory \
  /usr/include/c++/16/bits/stl_raw_storage_iter.h \
@@ -220,7 +210,11 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /usr/include/c++/16/bits/ranges_uninitialized.h \
  /usr/include/c++/16/bits/out_ptr.h \
  /usr/include/c++/16/pstl/glue_memory_defs.h \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/direction.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/canvas.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/color.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/surface.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/box.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/cell.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/flexbox_config.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/linear_gradient.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/node.hpp \
@@ -236,17 +230,24 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /usr/include/c++/16/bits/deque.tcc /usr/include/c++/16/queue \
  /usr/include/c++/16/bits/stl_queue.h /usr/include/c++/16/ranges \
  /usr/include/c++/16/iterator /usr/include/c++/16/bits/stream_iterator.h \
- /usr/include/c++/16/bits/elements_of.h /usr/include/c++/16/stack \
- /usr/include/c++/16/bits/stl_stack.h \
+ /usr/include/c++/16/utility /usr/include/c++/16/bits/stl_relops.h \
+ /usr/include/c++/16/bits/intcmp.h /usr/include/c++/16/bits/elements_of.h \
+ /usr/include/c++/16/stack /usr/include/c++/16/bits/stl_stack.h \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/deprecated.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/util/warn_windows_macro.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_base.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/captured_mouse.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/loop.hpp \
+ /usr/include/c++/16/thread /usr/include/c++/16/stop_token \
+ /usr/include/c++/16/bits/std_thread.h /usr/include/c++/16/semaphore \
+ /usr/include/c++/16/bits/semaphore_base.h \
+ /usr/include/c++/16/bits/atomic_timed_wait.h \
+ /usr/include/c++/16/bits/this_thread_sleep.h /usr/include/sys/time.h \
+ /home/efe/home/projects/yatr/utils.cpp \
+ /home/efe/home/projects/yatr/tetris_piece.cpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/screen_interactive.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/app.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/animation.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/captured_mouse.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/task.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/event.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/mouse.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/util/warn_windows_macro.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_base.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_options.hpp
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component.hpp
