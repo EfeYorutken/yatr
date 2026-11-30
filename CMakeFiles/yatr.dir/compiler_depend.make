@@ -115,6 +115,7 @@ CMakeFiles/yatr.dir/main.cpp.o: main.cpp \
   /usr/include/bits/wordsize.h \
   /usr/include/bits/xopen_lim.h \
   /usr/include/c++/16/algorithm \
+  /usr/include/c++/16/any \
   /usr/include/c++/16/array \
   /usr/include/c++/16/atomic \
   /usr/include/c++/16/backward/auto_ptr.h \
@@ -432,8 +433,6 @@ CMakeFiles/yatr.dir/main.cpp.o:
 
 /usr/include/linux/types.h:
 
-/usr/include/linux/stddef.h:
-
 /usr/include/linux/limits.h:
 
 /usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so:
@@ -519,6 +518,10 @@ CMakeFiles/yatr.dir/main.cpp.o:
 /usr/include/c++/16/pstl/glue_algorithm_defs.h:
 
 /usr/include/c++/16/debug/assertions.h:
+
+/usr/include/linux/sched/types.h:
+
+/usr/include/c++/16/cwchar:
 
 /usr/include/c++/16/bits/atomic_base.h:
 
@@ -644,6 +647,12 @@ _deps/ftxui-src/include/ftxui/dom/take_any_args.hpp:
 
 /usr/include/c++/16/backward/auto_ptr.h:
 
+/usr/include/linux/stddef.h:
+
+/usr/include/c++/16/any:
+
+_deps/ftxui-src/include/ftxui/dom/elements.hpp:
+
 /usr/include/c++/16/bits/atomic_wait.h:
 
 /usr/include/bits/pthreadtypes-arch.h:
@@ -667,8 +676,6 @@ _deps/ftxui-src/include/ftxui/screen/cell.hpp:
 _deps/ftxui-src/include/ftxui/screen/box.hpp:
 
 _deps/ftxui-src/include/ftxui/dom/node.hpp:
-
-_deps/ftxui-src/include/ftxui/dom/elements.hpp:
 
 /usr/include/c++/16/clocale:
 
@@ -719,12 +726,6 @@ _deps/ftxui-src/include/ftxui/component/animation.hpp:
 /usr/include/bits/stdint-uintn.h:
 
 /usr/include/asm/errno.h:
-
-/usr/include/limits.h:
-
-/usr/include/c++/16/bits/atomic_timed_wait.h:
-
-/usr/include/bits/timex.h:
 
 _deps/ftxui-src/include/ftxui/component/screen_interactive.hpp:
 
@@ -819,6 +820,12 @@ _deps/ftxui-src/include/ftxui/screen/string.hpp:
 /usr/include/asm/bitsperlong.h:
 
 _deps/ftxui-src/include/ftxui/component/mouse.hpp:
+
+/usr/include/bits/timex.h:
+
+/usr/include/limits.h:
+
+/usr/include/c++/16/bits/atomic_timed_wait.h:
 
 _deps/ftxui-src/include/ftxui/component/task.hpp:
 
@@ -1133,7 +1140,3 @@ _deps/ftxui-src/include/ftxui/util/export.hpp:
 /usr/include/c++/16/bits/std_thread.h:
 
 /usr/include/c++/16/ctime:
-
-/usr/include/linux/sched/types.h:
-
-/usr/include/c++/16/cwchar:
