@@ -3,13 +3,12 @@
 #include <atomic>
 #include <chrono>
 #include <climits>
+#include <ftxui/component/component_base.hpp>
 #include <ftxui/component/component_options.hpp>
 #include <ftxui/component/loop.hpp>
 #include <ftxui/screen/screen.hpp>
-#include <functional>
-#include <any>
 #include <thread>
-#include <format>
+#include <print>
 
 #include "utils.cpp"
 #include "tetris_piece.cpp"
@@ -71,6 +70,7 @@ class Engine{
 
 		void rotate_current_counter_clockwise(){
 
+			this->current_from_board();
 			this->current.rotate_ccw();
 
 			int og_lm = this->current_piece_left_most;
@@ -89,10 +89,13 @@ class Engine{
 			for(Vector2D& block : this->current.pieces){ block = block + dif_vec; }
 
 			this->set_mosts();
+			this->current_to_board();
 
 		}
 
 		void rotate_current_clockwise(){
+
+			this->current_from_board();
 
 			this->current.rotate_cw();
 
@@ -112,24 +115,55 @@ class Engine{
 			for(Vector2D& block : this->current.pieces){ block = block + dif_vec; }
 
 			this->set_mosts();
+			this->current_to_board();
+
+		}
+
+		void current_from_board(){
+			for(Vector2D block : this->current.pieces){
+
+				Vector2D cords = block + this->displacement;
+
+				int x = cords.first;
+				int y = cords.second;
+
+				this->board.at( y * dim_w + x ) = false;
+			}
+		}
+
+		void current_to_board(){
+
+			for(Vector2D block : this->current.pieces){
+
+				Vector2D cord = block + this->displacement;
+
+				int x = cord.first;
+				int y = cord.second;
+
+				this->board.at( y * dim_w + x ) = true;
+			}
 
 		}
 
 		void move_current_to_right(int board_right_limit){
 
 			if((this->current_piece_right_most) < board_right_limit ){
+				this->current_from_board();
 				this->displacement = this->displacement + Vector2D{1,0};
 				++this->current_piece_left_most;
 				++this->current_piece_right_most;
+				this->current_to_board();
 			}
 		}
 
 		void move_current_to_left(){
 
 			if(this->current_piece_left_most != 0){
+				this->current_from_board();
 				this->displacement = this->displacement - Vector2D{1,0};
 				--this->current_piece_left_most;
 				--this->current_piece_right_most;
+				this->current_to_board();
 			}
 
 		}
@@ -210,94 +244,70 @@ class Engine{
 
 		void start(){
 
+			ftxui::ScreenInteractive screen = ftxui::ScreenInteractive::Fullscreen();
+			int rate = 500;
 			std::atomic<bool> running = true;
-			ftxui::ScreenInteractive screen = ftxui::ScreenInteractive::FixedSize(dim_w, dim_h);
-			int c = 0;
-			int frame_rate = 500;
+			this->current_to_board();
+			ftxui::Component canvas = ftxui::Renderer([this](){
 
-			/*
-			ftxui::Component gameplay =
-				this->get_component_for_piece(this->current, { dim_w / 3, dim_h });
-				*/
+					return ftxui::canvas(dim_w, dim_h, [this](ftxui::Canvas& c){
 
-			ftxui::Component gameplay =
-				ftxui::Renderer([this](){
+							for(int i = 0; i < dim_h; ++i){
+							for(int j = 0; j < dim_w; ++j){
 
-					auto drawer = [&](ftxui::Canvas& c){
-					for(Vector2D block : this->current.pieces){
-					//craetes pieces that are seperated too much. will fix later
-					Vector2D block_2b_drawn = block + this->displacement;
-					c.DrawBlock(block_2b_drawn.first * cell_size, block_2b_drawn.second * cell_size, true, ftxui::Color::Red);
-					}
-					};
+							c.DrawBlock(j * cell_size, i * cell_size, this->board.at(i * dim_w+j), ftxui::Color::Red);
 
-					auto res = ftxui::canvas(  dim_w * 2, dim_h, drawer )
-					| ftxui::size(ftxui::WIDTH, ftxui::EQUAL, dim_w)
-					| ftxui::size(ftxui::HEIGHT, ftxui::EQUAL, dim_h)
-					| ftxui::border;
+							}
+							}
 
-					return ftxui::vbox(ftxui::hbox(res));
+							}) | ftxui::border;
 
 					});
 
-			ftxui::Component held_piece =
-				this->get_component_for_piece(this->held, { dim_w / 3, dim_h });
+			std::thread ticker = std::thread([&rate, &screen, &running](){
 
-			ftxui::Component test_component = ftxui::Renderer([this](){
 
-					return ftxui::text(std::format("bottom {} height {}",
-								this->current_piece_lowest,
-								dim_h
-								))
-					| ftxui::border
+					while(running){
+					std::this_thread::sleep_for(std::chrono::milliseconds(rate));
 
-					| ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 50)
-					| ftxui::size(ftxui::HEIGHT, ftxui::EQUAL, 10)
-					| ftxui::border;
-
+					screen.PostEvent(ftxui::Event::Custom);
+					}
 					});
 
 			ftxui::Components all_components = {
-				test_component,
-				held_piece,
-				gameplay,
+				canvas
 			};
 
-			ftxui::Component root = ftxui::Container::Horizontal(all_components)
-				| ftxui::CatchEvent([this](ftxui::Event e){
+			ftxui::Component root = ftxui::Container::Horizontal(all_components);
 
-						if( e == ftxui::Event::Custom ){
-						this->displacement = this->displacement + Vector2D{ 0,1 };
-						this->move_current_down();
-						return true;
-						}
-						else{
+			root |= ftxui::CatchEvent([this](ftxui::Event e){
 
-						if( e == ftxui::Event::ArrowUp ){ this->rotate_current_clockwise(); return true; }
-						else if( e == ftxui::Event::ArrowDown ){ this->rotate_current_counter_clockwise(); return true; }
-						else if( e == ftxui::Event::ArrowLeft ){ this->move_current_to_left(); return true; }
-						else if( e == ftxui::Event::ArrowRight ){ this->move_current_to_right((dim_w/3*2) / cell_size); return true; }
+					if( e == ftxui::Event::Custom ){
 
-						}
+					this->current_from_board();
 
-						return false;
+					this->displacement = this->displacement + Vector2D{0,1};
 
-						});
+					this->current_to_board();
 
-			std::thread ticker([&screen, &running, &frame_rate](){
-					while(running){
+					return true;
+					}
+					else{
 
-					std::this_thread::sleep_for(std::chrono::milliseconds(frame_rate));
-
-					screen.PostEvent(ftxui::Event::Custom);
+					if(e == ftxui::Event::ArrowRight){ this->move_current_to_right(dim_w); return true; }
+					else if(e == ftxui::Event::ArrowLeft){ this->move_current_to_left(); return true; }
+					else if(e == ftxui::Event::ArrowUp){ this->rotate_current_clockwise(); return true; }
+					else if(e == ftxui::Event::ArrowDown){ this->rotate_current_counter_clockwise(); return true; }
 
 					}
+
+					return false;
 					});
 
 			screen.Loop(root);
 
 			running = false;
-			if(ticker.joinable()){ticker.join();}
+			if( ticker.joinable() ){ticker.join();}
 
 		}
 

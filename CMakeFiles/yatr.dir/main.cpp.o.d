@@ -190,8 +190,17 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /usr/include/bits/local_lim.h /usr/include/linux/limits.h \
  /usr/include/bits/posix2_lim.h /usr/include/bits/xopen_lim.h \
  /usr/include/bits/uio_lim.h \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_options.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/animation.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_base.hpp \
+ /usr/include/c++/16/memory \
+ /usr/include/c++/16/bits/stl_raw_storage_iter.h \
+ /usr/include/c++/16/bits/shared_ptr_atomic.h \
+ /usr/include/c++/16/backward/auto_ptr.h \
+ /usr/include/c++/16/bits/ranges_uninitialized.h \
+ /usr/include/c++/16/bits/out_ptr.h \
+ /usr/include/c++/16/pstl/glue_memory_defs.h \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/captured_mouse.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/util/export.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/elements.hpp \
  /usr/include/c++/16/functional /usr/include/c++/16/bits/std_function.h \
  /usr/include/c++/16/unordered_map \
  /usr/include/c++/16/bits/unordered_map.h \
@@ -200,21 +209,12 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /usr/include/c++/16/bits/node_handle.h \
  /usr/include/c++/16/bits/binders.h /usr/include/c++/16/bits/funcwrap.h \
  /usr/include/c++/16/bits/mofunc_impl.h \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/util/export.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/direction.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/elements.hpp \
- /usr/include/c++/16/memory \
- /usr/include/c++/16/bits/stl_raw_storage_iter.h \
- /usr/include/c++/16/bits/shared_ptr_atomic.h \
- /usr/include/c++/16/backward/auto_ptr.h \
- /usr/include/c++/16/bits/ranges_uninitialized.h \
- /usr/include/c++/16/bits/out_ptr.h \
- /usr/include/c++/16/pstl/glue_memory_defs.h \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/canvas.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/color.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/surface.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/box.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/screen/cell.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/direction.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/flexbox_config.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/linear_gradient.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/node.hpp \
@@ -234,15 +234,16 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /usr/include/c++/16/bits/intcmp.h /usr/include/c++/16/bits/elements_of.h \
  /usr/include/c++/16/stack /usr/include/c++/16/bits/stl_stack.h \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/dom/deprecated.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_options.hpp \
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/animation.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/util/warn_windows_macro.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component_base.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/captured_mouse.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/loop.hpp \
- /usr/include/c++/16/any /usr/include/c++/16/thread \
- /usr/include/c++/16/stop_token /usr/include/c++/16/bits/std_thread.h \
- /usr/include/c++/16/semaphore /usr/include/c++/16/bits/semaphore_base.h \
+ /usr/include/c++/16/thread /usr/include/c++/16/stop_token \
+ /usr/include/c++/16/bits/std_thread.h /usr/include/c++/16/semaphore \
+ /usr/include/c++/16/bits/semaphore_base.h \
  /usr/include/c++/16/bits/atomic_timed_wait.h \
  /usr/include/c++/16/bits/this_thread_sleep.h /usr/include/sys/time.h \
+ /usr/include/c++/16/print /usr/include/c++/16/bits/print.h \
  /home/efe/home/projects/yatr/utils.cpp \
  /home/efe/home/projects/yatr/tetris_piece.cpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/screen_interactive.hpp \
