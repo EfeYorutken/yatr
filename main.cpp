@@ -10,7 +10,7 @@
 
 #include "game_engine.cpp"
 
-const int w = 50;
+const int w = 70;
 const int h = 50;
 
 int main(){
