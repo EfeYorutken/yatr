@@ -1,8 +1,15 @@
+/*
+ * moved everything to arrays (board)
+ * adjust the mem-func that has the word 'with' in it to make sure the pieces dont
+ * get out of the board
+ */
+
 #include <algorithm>
 #include <array>
 #include <atomic>
 #include <chrono>
 #include <climits>
+#include <format>
 #include <ftxui/component/component_base.hpp>
 #include <ftxui/component/component_options.hpp>
 #include <ftxui/component/loop.hpp>
@@ -28,8 +35,9 @@ class Engine{
 
 	private:
 
-		std::array<bool, dim_w * dim_h> board;
+		std::array<std::array<bool, dim_w>, dim_h> board;
 		std::size_t cell_size;
+		
 
 		Piece current;
 		Piece held;
@@ -68,56 +76,60 @@ class Engine{
 			this->set_mosts();
 		}
 
-		void rotate_current_counter_clockwise(){
+		void move_current_with(Vector2D dif){
+			bool will_b_in_bounds_x =
+				this->current_piece_left_most + dif.first >= 0 &&
+				this->current_piece_right_most + dif.first < dim_w;
 
-			this->current_from_board();
-			this->current.rotate_ccw();
+			bool will_b_in_bounds_y =
+				this->current_piece_lowest + dif.second >= 0 &&
+				this->current_piece_lowest + dif.second < dim_h;
 
-			int og_lm = this->current_piece_left_most;
-			int og_lowest = this->current_piece_lowest;
+			if( will_b_in_bounds_x && will_b_in_bounds_y ){
 
-			this->set_mosts();
+				this->current_from_board();
 
-			int difx = this->current_piece_left_most != og_lm ? og_lm - this->current_piece_left_most
-				: 0;
+				this->displacement = this->displacement + dif;
+				this->current_piece_left_most += dif.first;
+				this->current_piece_right_most += dif.first;
+				this->current_piece_lowest += dif.second;
 
-			int dify = this->current_piece_lowest != og_lowest ? og_lowest - this->current_piece_lowest
-				: 0;
+				this->current_to_board();
 
-			Vector2D dif_vec = { difx, dify };
-
-			for(Vector2D& block : this->current.pieces){ block = block + dif_vec; }
-
-			this->set_mosts();
-			this->current_to_board();
-
+			}
 		}
 
-		void rotate_current_clockwise(){
+		void rotate_current(bool is_cw){
 
 			this->current_from_board();
 
-			this->current.rotate_cw();
-
-			int og_lm = this->current_piece_left_most;
-			int og_lowest = this->current_piece_lowest;
+			if(is_cw){this->current.rotate_cw();}
+			else{this->current.rotate_ccw();}
 
 			this->set_mosts();
 
-			int difx = this->current_piece_left_most != og_lm ? og_lm - this->current_piece_left_most
-				: 0;
+			Vector2D offshoot = {0,0};
 
-			int dify = this->current_piece_lowest != og_lowest ? og_lowest - this->current_piece_lowest
-				: 0;
+			if( this->current_piece_left_most < 0 ){
+				offshoot.first = -this->current_piece_left_most;
+			}
+			else if( this->current_piece_right_most >= dim_w ){
+				offshoot.first = this->current_piece_right_most - dim_w - 1;
+			}
 
-			Vector2D dif_vec = { difx, dify };
+			if( this->current_piece_lowest >= dim_h ){
+				offshoot.second = this->current_piece_lowest - dim_h - 1;
+			}
 
-			for(Vector2D& block : this->current.pieces){ block = block + dif_vec; }
+			this->displacement = this->displacement + offshoot;
 
-			this->set_mosts();
 			this->current_to_board();
-
+			this->set_mosts();
 		}
+
+		void rotate_current_counter_clockwise(){ this->rotate_current(false); }
+
+		void rotate_current_clockwise(){ this->rotate_current(true); }
 
 		void current_from_board(){
 			for(Vector2D block : this->current.pieces){
@@ -127,7 +139,7 @@ class Engine{
 				int x = cords.first;
 				int y = cords.second;
 
-				this->board.at( y * dim_w + x ) = false;
+				this->board.at(y).at(x) = false;
 			}
 		}
 
@@ -140,69 +152,21 @@ class Engine{
 				int x = cord.first;
 				int y = cord.second;
 
-				this->board.at( y * dim_w + x ) = true;
+				this->board.at(y).at(x) = true;
 			}
 
 		}
 
-		void move_current_to_right(int board_right_limit){
-
-			if((this->current_piece_right_most) < board_right_limit ){
-				this->current_from_board();
-				this->displacement = this->displacement + Vector2D{1,0};
-				++this->current_piece_left_most;
-				++this->current_piece_right_most;
-				this->current_to_board();
-			}
+		void move_current_to_right(){
+			this->move_current_with( {1,0} );
 		}
 
 		void move_current_to_left(){
-
-			if(this->current_piece_left_most != 0){
-				this->current_from_board();
-				this->displacement = this->displacement - Vector2D{1,0};
-				--this->current_piece_left_most;
-				--this->current_piece_right_most;
-				this->current_to_board();
-			}
-
+			this->move_current_with( {-1,0} );
 		}
 
 		void move_current_down(){
-
-			this->displacement = this->displacement + Vector2D{0,1};
-			++this->current_piece_lowest;
-
-			if( this->current_piece_lowest >= dim_h / 4 + 4 ){
-				for(Vector2D block : this->current.pieces){
-					this->put_ins.push_back(block);
-				}
-				this->swap_next();
-			}
-
-		}
-
-		ftxui::Component get_component_for_piece(const Piece& p, std::pair<int, int> d){
-
-			return ftxui::Renderer([&p, this, d](){
-
-					auto drawer = [&](ftxui::Canvas& c){
-					for(Vector2D block : p.pieces){
-					//craetes pieces that are seperated too much. will fix later
-					Vector2D block_2b_drawn = block + this->displacement;
-					c.DrawBlock(block_2b_drawn.first * cell_size, block_2b_drawn.second * cell_size, true, ftxui::Color::Red);
-					}
-					};
-
-					auto res = ftxui::canvas(  d.first * 2, d.second * 4, drawer )
-					| ftxui::size(ftxui::WIDTH, ftxui::EQUAL, d.first)
-					| ftxui::size(ftxui::HEIGHT, ftxui::EQUAL, d.second)
-					| ftxui::border;
-
-					return ftxui::vbox(ftxui::hbox(res));
-
-					});
-
+			this->move_current_with( {0,1} );
 		}
 
 		void set_mosts(){//for setting the left most, right most etc coordinates
@@ -228,7 +192,9 @@ class Engine{
 
 		Engine() {
 
-			this->board.fill(false);
+			for(int i = 0; i < dim_h; ++i){
+				for(int j = 0; j < dim_w; ++j){ this->board.at(i).at(j) = false; }
+			}
 			this->cell_size = dim_w / col_count;
 			this->held = Piece();
 
@@ -244,18 +210,28 @@ class Engine{
 
 		void start(){
 
+
 			ftxui::ScreenInteractive screen = ftxui::ScreenInteractive::Fullscreen();
 			int rate = 500;
 			std::atomic<bool> running = true;
 			this->current_to_board();
+
+			ftxui::Component test_component = ftxui::Renderer([this](){
+
+					return ftxui::text(std::format("({},{})",
+								this->displacement.first, this->displacement.second
+								));
+
+					});
+
 			ftxui::Component canvas = ftxui::Renderer([this](){
 
-					return ftxui::canvas(dim_w, dim_h, [this](ftxui::Canvas& c){
+					return ftxui::canvas(dim_w * cell_size, dim_h * cell_size, [this](ftxui::Canvas& c){
 
 							for(int i = 0; i < dim_h; ++i){
 							for(int j = 0; j < dim_w; ++j){
 
-							c.DrawBlock(j * cell_size, i * cell_size, this->board.at(i * dim_w+j), ftxui::Color::Red);
+							c.DrawBlock(j * cell_size, i * cell_size, this->board.at(i).at(j), ftxui::Color::Red);
 
 							}
 							}
@@ -275,7 +251,8 @@ class Engine{
 					});
 
 			ftxui::Components all_components = {
-				canvas
+				canvas,
+				test_component 
 			};
 
 			ftxui::Component root = ftxui::Container::Horizontal(all_components);
@@ -294,7 +271,7 @@ class Engine{
 					}
 					else{
 
-					if(e == ftxui::Event::ArrowRight){ this->move_current_to_right(dim_w); return true; }
+					if(e == ftxui::Event::ArrowRight){ this->move_current_to_right(); return true; }
 					else if(e == ftxui::Event::ArrowLeft){ this->move_current_to_left(); return true; }
 					else if(e == ftxui::Event::ArrowUp){ this->rotate_current_clockwise(); return true; }
 					else if(e == ftxui::Event::ArrowDown){ this->rotate_current_counter_clockwise(); return true; }
@@ -302,7 +279,7 @@ class Engine{
 					}
 
 					return false;
-					});
+			});
 
 			screen.Loop(root);
 
