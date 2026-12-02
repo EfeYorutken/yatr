@@ -251,4 +251,7 @@ CMakeFiles/yatr.dir/main.cpp.o: /home/efe/home/projects/yatr/main.cpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/task.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/event.hpp \
  /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/mouse.hpp \
- /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component.hpp
+ /home/efe/home/projects/yatr/_deps/ftxui-src/include/ftxui/component/component.hpp \
+ /usr/include/c++/16/set /usr/include/c++/16/bits/stl_tree.h \
+ /usr/include/c++/16/bits/stl_set.h \
+ /usr/include/c++/16/bits/stl_multiset.h

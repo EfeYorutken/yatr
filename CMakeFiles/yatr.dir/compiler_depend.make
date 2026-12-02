@@ -221,12 +221,15 @@ CMakeFiles/yatr.dir/main.cpp.o: main.cpp \
   /usr/include/c++/16/bits/stl_iterator.h \
   /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/16/bits/stl_iterator_base_types.h \
+  /usr/include/c++/16/bits/stl_multiset.h \
   /usr/include/c++/16/bits/stl_pair.h \
   /usr/include/c++/16/bits/stl_queue.h \
   /usr/include/c++/16/bits/stl_raw_storage_iter.h \
   /usr/include/c++/16/bits/stl_relops.h \
+  /usr/include/c++/16/bits/stl_set.h \
   /usr/include/c++/16/bits/stl_stack.h \
   /usr/include/c++/16/bits/stl_tempbuf.h \
+  /usr/include/c++/16/bits/stl_tree.h \
   /usr/include/c++/16/bits/stl_uninitialized.h \
   /usr/include/c++/16/bits/stl_vector.h \
   /usr/include/c++/16/bits/stream_iterator.h \
@@ -294,6 +297,7 @@ CMakeFiles/yatr.dir/main.cpp.o: main.cpp \
   /usr/include/c++/16/ranges \
   /usr/include/c++/16/ratio \
   /usr/include/c++/16/semaphore \
+  /usr/include/c++/16/set \
   /usr/include/c++/16/span \
   /usr/include/c++/16/sstream \
   /usr/include/c++/16/stack \
@@ -444,8 +448,6 @@ CMakeFiles/yatr.dir/main.cpp.o:
 
 /usr/include/gnu/stubs-64.h:
 
-/usr/include/features-time64.h:
-
 /usr/include/errno.h:
 
 /usr/include/stdc-predef.h:
@@ -490,6 +492,8 @@ CMakeFiles/yatr.dir/main.cpp.o:
 
 /usr/include/c++/16/span:
 
+/usr/include/c++/16/set:
+
 /usr/include/c++/16/pstl/glue_memory_defs.h:
 
 /usr/include/c++/16/print:
@@ -527,6 +531,8 @@ CMakeFiles/yatr.dir/main.cpp.o:
 /usr/include/linux/sched/types.h:
 
 /usr/include/c++/16/cwchar:
+
+/usr/include/c++/16/cstdio:
 
 /usr/include/c++/16/bits/atomic_base.h:
 
@@ -636,6 +642,10 @@ game_engine.cpp:
 
 /usr/include/c++/16/bits/allocated_ptr.h:
 
+/usr/include/c++/16/ctime:
+
+/usr/include/c++/16/bits/std_thread.h:
+
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/ctype_base.h:
 
 _deps/ftxui-src/include/ftxui/dom/take_any_args.hpp:
@@ -683,6 +693,8 @@ _deps/ftxui-src/include/ftxui/dom/elements.hpp:
 _deps/ftxui-src/include/ftxui/screen/color.hpp:
 
 /usr/include/asm-generic/errno-base.h:
+
+/usr/include/c++/16/bits/stl_multiset.h:
 
 /usr/include/c++/16/ratio:
 
@@ -734,6 +746,10 @@ _deps/ftxui-src/include/ftxui/component/animation.hpp:
 
 /usr/include/bits/timex.h:
 
+/usr/include/c++/16/cstdlib:
+
+/usr/include/bits/errno.h:
+
 _deps/ftxui-src/include/ftxui/component/screen_interactive.hpp:
 
 /usr/include/c++/16/bits/alloc_traits.h:
@@ -751,8 +767,6 @@ _deps/ftxui-src/include/ftxui/component/app.hpp:
 /usr/include/bits/struct_rwlock.h:
 
 _deps/ftxui-src/include/ftxui/component/component_base.hpp:
-
-/usr/include/c++/16/cstdio:
 
 _deps/ftxui-src/include/ftxui/dom/deprecated.hpp:
 
@@ -840,10 +854,6 @@ _deps/ftxui-src/include/ftxui/component/task.hpp:
 
 /usr/include/bits/cpu-set.h:
 
-/usr/include/bits/errno.h:
-
-/usr/include/c++/16/cstdlib:
-
 /usr/include/linux/posix_types.h:
 
 /usr/include/bits/types/FILE.h:
@@ -857,6 +867,8 @@ utils.cpp:
 /usr/include/bits/types/__FILE.h:
 
 /usr/include/c++/16/bits/istream.tcc:
+
+/usr/include/c++/16/bits/stl_tree.h:
 
 /usr/include/c++/16/cerrno:
 
@@ -1104,6 +1116,10 @@ _deps/ftxui-src/include/ftxui/util/export.hpp:
 
 /usr/include/c++/16/bits/stl_relops.h:
 
+/usr/include/features-time64.h:
+
+/usr/include/c++/16/bits/stl_set.h:
+
 /usr/include/asm-generic/errno.h:
 
 /usr/include/c++/16/bits/semaphore_base.h:
@@ -1139,7 +1155,3 @@ _deps/ftxui-src/include/ftxui/util/export.hpp:
 /usr/include/c++/16/bits/basic_ios.tcc:
 
 /usr/include/c++/16/cstdint:
-
-/usr/include/c++/16/bits/std_thread.h:
-
-/usr/include/c++/16/ctime:

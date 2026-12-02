@@ -222,12 +222,15 @@ CMakeFiles/yatr.dir/main.cpp.o
  /usr/include/c++/16/bits/stl_iterator.h
  /usr/include/c++/16/bits/stl_iterator_base_funcs.h
  /usr/include/c++/16/bits/stl_iterator_base_types.h
+ /usr/include/c++/16/bits/stl_multiset.h
  /usr/include/c++/16/bits/stl_pair.h
  /usr/include/c++/16/bits/stl_queue.h
  /usr/include/c++/16/bits/stl_raw_storage_iter.h
  /usr/include/c++/16/bits/stl_relops.h
+ /usr/include/c++/16/bits/stl_set.h
  /usr/include/c++/16/bits/stl_stack.h
  /usr/include/c++/16/bits/stl_tempbuf.h
+ /usr/include/c++/16/bits/stl_tree.h
  /usr/include/c++/16/bits/stl_uninitialized.h
  /usr/include/c++/16/bits/stl_vector.h
  /usr/include/c++/16/bits/stream_iterator.h
@@ -295,6 +298,7 @@ CMakeFiles/yatr.dir/main.cpp.o
  /usr/include/c++/16/ranges
  /usr/include/c++/16/ratio
  /usr/include/c++/16/semaphore
+ /usr/include/c++/16/set
  /usr/include/c++/16/span
  /usr/include/c++/16/sstream
  /usr/include/c++/16/stack

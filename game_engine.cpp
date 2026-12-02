@@ -1,7 +1,6 @@
 /*
- * moved everything to arrays (board)
- * adjust the mem-func that has the word 'with' in it to make sure the pieces dont
- * get out of the board
+	 when current touches the bottom, the game crashes. implemented the highest
+	 tracker (more or less, check on the rotation stuff just to be sure) and the 'put_ins'. when piece touch bottom push the piece to putins
  */
 
 #include <algorithm>
@@ -28,7 +27,7 @@
 #include <ftxui/component/app.hpp>
 #include <ftxui/component/event.hpp>
 #include <utility>
-#include <vector>
+#include <set>
 
 template<std::size_t dim_w, std::size_t dim_h, std::size_t col_count>
 class Engine{
@@ -43,9 +42,10 @@ class Engine{
 		Piece held;
 		Piece next;
 
-		std::vector<Vector2D> put_ins;
+		std::set<Vector2D> put_ins;
 
 		int current_piece_lowest;
+		int current_piece_highest;
 		int current_piece_right_most;
 		int current_piece_left_most;
 
@@ -82,10 +82,10 @@ class Engine{
 				this->current_piece_right_most + dif.first < dim_w;
 
 			bool will_b_in_bounds_y =
-				this->current_piece_lowest + dif.second >= 0 &&
+				this->current_piece_highest + dif.second >= 0 &&
 				this->current_piece_lowest + dif.second < dim_h;
 
-			if( will_b_in_bounds_x && will_b_in_bounds_y ){
+			if( will_b_in_bounds_x && will_b_in_bounds_y && !this->anything_in_direction(dif) ){
 
 				this->current_from_board();
 
@@ -93,6 +93,7 @@ class Engine{
 				this->current_piece_left_most += dif.first;
 				this->current_piece_right_most += dif.first;
 				this->current_piece_lowest += dif.second;
+				this->current_piece_highest += dif.second;
 
 				this->current_to_board();
 
@@ -117,7 +118,7 @@ class Engine{
 				offshoot.first = this->current_piece_right_most - dim_w - 1;
 			}
 
-			if( this->current_piece_lowest >= dim_h ){
+			if( this->current_piece_lowest >= dim_h - 1 ){
 				offshoot.second = this->current_piece_lowest - dim_h - 1;
 			}
 
@@ -174,6 +175,7 @@ class Engine{
 			this->current_piece_left_most = INT_MAX;
 			this->current_piece_right_most = INT_MIN;
 			this->current_piece_lowest = INT_MIN;
+			this->current_piece_highest = INT_MAX;
 
 			int dx = this->displacement.first;
 			int dy = this->displacement.second;
@@ -183,10 +185,24 @@ class Engine{
 				this->current_piece_left_most = std::min( block.first + dx,this->current_piece_left_most );
 				this->current_piece_right_most = std::max( block.first + dx,this->current_piece_right_most );
 				this->current_piece_lowest = std::max( block.second + dy, this->current_piece_lowest );
+				this->current_piece_highest = std::min( block.second + dy, this->current_piece_lowest );
 
 			}
 
 		}
+
+		//should have thought implementing the 'mosts' as indicies/references before
+		bool anything_in_direction(Vector2D dir){
+			for(Vector2D block : this->current.pieces){
+				Vector2D b = block + this->displacement;
+				if(this->put_ins.contains( b + dir )){ return true; }
+			}
+			return false;
+		}
+
+		bool anything_below(){ return this->anything_in_direction( {0,1} ); }
+		bool anything_to_the_right(){ return this->anything_in_direction( {1,0} ); }
+		bool anything_to_the_left(){ return this->anything_in_direction( {-1,0} ); }
 
 	public:
 
@@ -210,16 +226,15 @@ class Engine{
 
 		void start(){
 
-
 			ftxui::ScreenInteractive screen = ftxui::ScreenInteractive::Fullscreen();
-			int rate = 500;
+			int rate = 100;
 			std::atomic<bool> running = true;
 			this->current_to_board();
 
 			ftxui::Component test_component = ftxui::Renderer([this](){
 
-					return ftxui::text(std::format("({},{})",
-								this->displacement.first, this->displacement.second
+					return ftxui::text(std::format("anything below {}",
+								this->anything_below()
 								));
 
 					});
@@ -228,12 +243,29 @@ class Engine{
 
 					return ftxui::canvas(dim_w * cell_size, dim_h * cell_size, [this](ftxui::Canvas& c){
 
+							if( this->current_piece_lowest == dim_h - 1 || this->anything_below()){
+
+							for(Vector2D block : this->current.pieces){
+							Vector2D put_this_in = block + this->displacement;
+							this->put_ins.insert( put_this_in );
+							}
+
+							this->swap_next();
+							this->current_to_board();
+
+							}
+
 							for(int i = 0; i < dim_h; ++i){
 							for(int j = 0; j < dim_w; ++j){
 
 							c.DrawBlock(j * cell_size, i * cell_size, this->board.at(i).at(j), ftxui::Color::Red);
 
 							}
+							}
+
+							for(Vector2D put_in : this->put_ins){
+							c.DrawBlock(put_in.first * cell_size, put_in.second * cell_size,
+									true, ftxui::Color::Blue);
 							}
 
 							}) | ftxui::border;
@@ -263,7 +295,7 @@ class Engine{
 
 					this->current_from_board();
 
-					this->displacement = this->displacement + Vector2D{0,1};
+					this->move_current_down();
 
 					this->current_to_board();
 
