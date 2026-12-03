@@ -1,6 +1,5 @@
 /*
-	 when current touches the bottom, the game crashes. implemented the highest
-	 tracker (more or less, check on the rotation stuff just to be sure) and the 'put_ins'. when piece touch bottom push the piece to putins
+	 destroy all filled causes segfault. why???
  */
 
 #include <algorithm>
@@ -8,12 +7,14 @@
 #include <atomic>
 #include <chrono>
 #include <climits>
+#include <cstddef>
 #include <format>
 #include <ftxui/component/component_base.hpp>
 #include <ftxui/component/component_options.hpp>
 #include <ftxui/component/loop.hpp>
 #include <ftxui/screen/screen.hpp>
 #include <thread>
+#include <unordered_map>
 #include <print>
 
 #include "utils.cpp"
@@ -37,12 +38,12 @@ class Engine{
 		std::array<std::array<bool, dim_w>, dim_h> board;
 		std::size_t cell_size;
 		
-
 		Piece current;
 		Piece held;
 		Piece next;
 
 		std::set<Vector2D> put_ins;
+		std::array<std::size_t, dim_h> row_counter;
 
 		int current_piece_lowest;
 		int current_piece_highest;
@@ -191,6 +192,61 @@ class Engine{
 
 		}
 
+		int destroy_filled_row(){
+			for(int i = dim_h - 1; i >= 0; --i){
+				if(this->row_counter.at(i) == dim_w - 1){
+					this->row_counter.at(i) = 0;
+					return i;
+				}
+			}
+			return -1;
+		}
+
+		void move_evertyhing_down_above(int bottom_lim){
+			for(Vector2D block : this->put_ins){
+
+				if( block.second >= bottom_lim ){
+					//takes time, probably will convert put_ins to an unordered_set
+					Vector2D new_block = block;
+					++new_block.second;
+					this->put_ins.erase(block);
+				}
+
+			}
+		}
+
+		void update_row_count(int bottom_row){
+			std::unordered_map<int, int> new_counts = {};
+			for(Vector2D block : this->put_ins){
+				++new_counts.at(block.second);
+			}
+			for(int i = dim_h-1; i >= bottom_row; --i){
+				if( new_counts.contains(i) ){ this->row_counter.at(i) = new_counts.at(i); }
+			}
+		}
+
+		void fill_row_counter(){
+
+			for(Vector2D block : this->current.pieces){
+				++this->row_counter.at(block.second);
+			}
+
+		}
+
+		void destroy_all_filled(){
+
+			while(true){
+
+				int destroyed_row = this->destroy_filled_row();
+				if(destroyed_row == -1){break;}
+
+				this->move_evertyhing_down_above(destroyed_row);
+				this->update_row_count(destroyed_row);
+
+			}
+
+		}
+
 		//should have thought implementing the 'mosts' as indicies/references before
 		bool anything_in_direction(Vector2D dir){
 			for(Vector2D block : this->current.pieces){
@@ -219,6 +275,7 @@ class Engine{
 
 			put_ins = {};
 			this->displacement = {0, 0};
+			this->row_counter.fill(0);
 
 			this->set_mosts();
 
@@ -231,17 +288,17 @@ class Engine{
 			std::atomic<bool> running = true;
 			this->current_to_board();
 
-			ftxui::Component test_component = ftxui::Renderer([this](){
+			ftxui::Component test_component = ftxui::Renderer([&](){
 
-					return ftxui::text(std::format("anything below {}",
-								this->anything_below()
+					return ftxui::text(std::format("running {} highest {}",
+								this->current_piece_highest <= 0, this->current_piece_highest
 								));
 
 					});
 
-			ftxui::Component canvas = ftxui::Renderer([this](){
+			ftxui::Component canvas = ftxui::Renderer([this, &screen](){
 
-					return ftxui::canvas(dim_w * cell_size, dim_h * cell_size, [this](ftxui::Canvas& c){
+					return ftxui::canvas(dim_w * cell_size, dim_h * cell_size, [this, &screen](ftxui::Canvas& c){
 
 							if( this->current_piece_lowest == dim_h - 1 || this->anything_below()){
 
@@ -251,9 +308,14 @@ class Engine{
 							}
 
 							this->swap_next();
-							this->current_to_board();
 
 							}
+
+							this->current_to_board();
+							this->fill_row_counter();
+							this->destroy_all_filled();
+
+							if(this->current_piece_highest <= 0 && this->anything_below()){ screen.Exit(); }
 
 							for(int i = 0; i < dim_h; ++i){
 							for(int j = 0; j < dim_w; ++j){

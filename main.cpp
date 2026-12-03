@@ -11,7 +11,7 @@
 #include "game_engine.cpp"
 
 const int w = 25;
-const int h = 50;
+const int h = 20;
 
 int main(){
 
